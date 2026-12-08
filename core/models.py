@@ -25,6 +25,10 @@ class Pitch(models.Model):
     price_per_player = models.IntegerField(validators=[MinValueValidator(4), MaxValueValidator(10)])
     available = models.BooleanField(default=True)
 
+    @property
+    def max_players(self):
+        return self.team_size * 2
+
 
 class Player(models.Model):
     name = models.CharField(
@@ -32,10 +36,6 @@ class Player(models.Model):
         validators=[MinLengthValidator(3), MaxLengthValidator(50), RegexValidator(r"^[A-Za-z0-9 '\-]+$")],
     )
     active = models.BooleanField(default=True)
-
-    @property
-    def is_full(self):
-        return self.registrations.count() >= self.pitch.max_players
 
 
 class Match(models.Model):
@@ -46,6 +46,11 @@ class Match(models.Model):
         constraints = [
             models.UniqueConstraint(fields=["pitch", "scheduled_at"], name="unique_pitch_slot")
         ]
+
+    @property
+    def is_full(self):
+        return self.registrations.count() >= self.pitch.max_players
+
 
 class Registration(models.Model):
     match = models.ForeignKey(Match, on_delete=models.CASCADE, related_name="registrations")

@@ -8,7 +8,13 @@ from core.serializers import (
     PlayerSerializer,
     RegistrationSerializer,
 )
-from core.services import delete_pitch, delete_player, update_pitch
+from core.services import (
+    create_registration,
+    delete_pitch,
+    delete_player,
+    update_pitch,
+    update_registration,
+)
 
 
 class PitchViewSet(viewsets.ModelViewSet):
@@ -46,3 +52,9 @@ class RegistrationViewSet(viewsets.ModelViewSet):
     queryset = Registration.objects.select_related("match", "player")
     serializer_class = RegistrationSerializer
     permission_classes = [IsAuthenticated]
+
+    def perform_create(self, serializer):
+        serializer.instance = create_registration(serializer.validated_data)
+
+    def perform_update(self, serializer):
+        serializer.instance = update_registration(serializer.instance.pk, serializer.validated_data)
