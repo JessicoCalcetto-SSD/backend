@@ -37,10 +37,3 @@ def test_pytest_ini_has_pytest_section():
     pytest_ini = (Path(settings.BASE_DIR) / 'pytest.ini').read_text(encoding='utf-8')
     assert pytest_ini.splitlines()[0].strip() == '[pytest]'
     assert 'DJANGO_SETTINGS_MODULE = config.settings' in pytest_ini
-
-
-def test_requirements_txt_is_clean_utf8():
-    content = (Path(settings.BASE_DIR) / 'requirements.txt').read_text(encoding='utf-8')
-    assert 'Django' in content
-    assert 'djangorestframework' in content
-    assert 'tensorflow' not in content.lower()

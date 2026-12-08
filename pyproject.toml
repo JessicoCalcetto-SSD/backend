@@ -1,0 +1,29 @@
+[project]
+name = "jessicocalcetto-backend"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Giuseppe Falvo",email = "giuseppefalvo123@gmail.com"}
+]
+requires-python = ">=3.13"
+dependencies = [
+    "django (>=6.1.4,<7.0.0)",
+    "djangorestframework (>=3.18.3,<4.0.0)",
+    "django-cors-headers (>=4.9.0,<5.0.0)",
+    "drf-spectacular (>=0.30.0,<0.31.0)",
+    "python-dotenv (>=1.2.4,<2.0.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+package-mode = false
+[dependency-groups]
+dev = [
+    "pytest (>=9.2.0,<10.0.0)",
+    "pytest-django (>=4.14.0,<5.0.0)",
+    "pytest-cov (>=7.1.0,<8.0.0)"
+]
