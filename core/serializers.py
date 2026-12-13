@@ -3,6 +3,7 @@ from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.utils import timezone
 from rest_framework import serializers
+from rest_framework.validators import UniqueTogetherValidator
 
 from core.models import Match, Pitch, Player, Registration
 from core.validators import (
@@ -78,6 +79,13 @@ class MatchSerializer(serializers.ModelSerializer):
             "is_full",
             "registrations",
             "created_at",
+        ]
+        validators = [
+            UniqueTogetherValidator(
+                queryset=Match.objects.all(),
+                fields=["pitch", "scheduled_at"],
+                message="Il campo selezionato è già prenotato per questa fascia oraria.",
+            )
         ]
 
     def validate(self, attrs):
