@@ -124,8 +124,13 @@ def test_player_endpoints_permissions_and_staff_management(db, player_user, seco
     assert deactivated.status_code == status.HTTP_200_OK
     assert deactivated.data["active"] is False
 
+    reactivated = staff_client.patch(target_url, data={"active": True}, format="json")
+    assert reactivated.status_code == status.HTTP_200_OK
+    assert reactivated.data["active"] is True
+
+    # I giocatori non possono essere eliminati nemmeno dal gestore (solo disattivati)
     removed = staff_client.delete(target_url)
-    assert removed.status_code == status.HTTP_204_NO_CONTENT
+    assert removed.status_code == status.HTTP_405_METHOD_NOT_ALLOWED
 
 
 def test_match_and_registration_endpoints_ownership_immutability_and_cancellation(

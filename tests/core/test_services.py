@@ -12,7 +12,6 @@ from core.services import (
     create_match,
     create_registration,
     delete_pitch,
-    delete_player,
     delete_registration,
     register_user_with_player,
     update_pitch,
@@ -109,17 +108,6 @@ def test_update_and_delete_pitch_rules(db, pitch, scheduled_match):
     free_id = free_pitch.pk
     delete_pitch(free_id)
     assert not Pitch.objects.filter(pk=free_id).exists()
-
-
-def test_delete_player_rules(db, scheduled_match, player_user, second_player_user):
-    Registration.objects.create(match=scheduled_match, player=player_user.player)
-
-    with pytest.raises(ValidationError):
-        delete_player(player_user.player.pk)
-
-    second_player_id = second_player_user.player.pk
-    delete_player(second_player_id)
-    assert not Player.objects.filter(pk=second_player_id).exists()
 
 
 def test_create_and_cancel_match_rules(

@@ -28,7 +28,6 @@ from core.services import (
     create_match,
     create_registration,
     delete_pitch,
-    delete_player,
     delete_registration,
     register_user_with_player,
     update_pitch,
@@ -50,18 +49,14 @@ class PitchViewSet(viewsets.ModelViewSet):
 class PlayerViewSet(
     mixins.RetrieveModelMixin,
     mixins.UpdateModelMixin,
-    mixins.DestroyModelMixin,
     mixins.ListModelMixin,
     viewsets.GenericViewSet,
 ):
-    """Players are created atomically during user registration; only staff may modify/deactivate/delete."""
+    """Players are created atomically during user registration; staff may only activate/deactivate them."""
 
     queryset = Player.objects.select_related("user").all().order_by("id")
     serializer_class = PlayerSerializer
     permission_classes = [IsAdminOrReadOnlyAuthenticated]
-
-    def perform_destroy(self, instance):
-        delete_player(instance.pk)
 
 
 class MatchViewSet(

@@ -72,14 +72,6 @@ def delete_pitch(pitch_id: int) -> None:
 
 
 @transaction.atomic()
-def delete_player(player_id: int) -> None:
-    player = Player.objects.select_for_update().get(pk=player_id)
-    if player.registrations.exists():
-        raise ValidationError({"detail": "Cannot delete a player registered in existing matches."})
-    player.delete()
-
-
-@transaction.atomic()
 def create_match(*, organizer, pitch_id: int, scheduled_at) -> Match:
     pitch = Pitch.objects.select_for_update().get(pk=pitch_id)
     if not pitch.available:
